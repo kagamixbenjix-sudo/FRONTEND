@@ -1,0 +1,269 @@
+/* ==============================================
+   TRACK-ORDER.CSS — Order tracking page
+   SASS BOTTLE | Closet & Taste
+   Requires: global.css loaded first
+================================================ */
+
+.track-page {
+  position: relative;
+  min-height: 80vh;
+  padding: calc(var(--nav-height) + 50px) 20px 80px;
+  overflow: hidden;
+}
+
+/* -----------------------------------------------
+   HERO
+----------------------------------------------- */
+.track-hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; width: 50px; height: 1px; background: var(--gold); opacity: 0.6;
+}
+.hero-eyebrow span {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+  color: var(--gold); text-transform: uppercase;
+}
+
+.track-hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.track-hero h1 em { font-style: italic; color: var(--gold); }
+
+.track-hero p {
+  font-size: 0.9rem;
+  color: var(--cream);
+  opacity: 0.6;
+}
+
+/* -----------------------------------------------
+   LOOKUP FORM CARD
+----------------------------------------------- */
+.track-form-card {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  margin: 0 auto;
+  background: rgba(61, 36, 16, 0.55);
+  border: 1px solid rgba(201, 153, 58, 0.25);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  padding: 32px;
+}
+
+.track-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.track-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-form label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.track-form input {
+  background: rgba(44, 26, 14, 0.6);
+  border: 1px solid rgba(201, 153, 58, 0.25);
+  border-radius: 8px;
+  color: var(--cream);
+  font-size: 0.9rem;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.track-form input::placeholder { opacity: 0.35; }
+.track-form input:focus { border-color: var(--gold); }
+
+.track-error {
+  background: rgba(235, 87, 87, 0.08);
+  border: 1px solid rgba(235, 87, 87, 0.25);
+  color: #eb5757;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* -----------------------------------------------
+   RESULT CARD
+----------------------------------------------- */
+.track-result-card {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  margin: 24px auto 0;
+  background: rgba(61, 36, 16, 0.55);
+  border: 1px solid rgba(201, 153, 58, 0.25);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  padding: 32px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.result-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--cream);
+}
+.result-header h2 span { color: var(--gold); }
+
+.status-pill {
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-pill.Pending    { background: rgba(235, 183, 87, 0.15); color: #ebb757; }
+.status-pill.Processing { background: rgba(86, 155, 214, 0.15); color: #569bd6; }
+.status-pill.Delivered  { background: rgba(111, 207, 151, 0.15); color: #6fcf97; }
+.status-pill.Cancelled  { background: rgba(235, 87, 87, 0.15); color: #eb5757; }
+
+/* -----------------------------------------------
+   STATUS TIMELINE
+----------------------------------------------- */
+.status-timeline {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.timeline-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(245, 237, 216, 0.1);
+  border: 2px solid rgba(201, 153, 58, 0.3);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.timeline-step span {
+  font-size: 0.68rem;
+  color: var(--cream);
+  opacity: 0.5;
+  text-align: center;
+  max-width: 80px;
+}
+
+.timeline-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(201, 153, 58, 0.2);
+  margin: 0 4px;
+  margin-bottom: 26px;
+}
+
+/* Completed / active step states — toggled via JS */
+.timeline-step.completed .timeline-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.timeline-step.completed span { opacity: 1; color: var(--gold); }
+
+.timeline-line.completed { background: var(--gold); }
+
+/* Cancelled notice box */
+.cancelled-notice {
+  background: rgba(235, 87, 87, 0.08);
+  border: 1px solid rgba(235, 87, 87, 0.25);
+  color: #eb5757;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* -----------------------------------------------
+   RESULT DETAILS
+----------------------------------------------- */
+.result-divider {
+  height: 1px;
+  background: rgba(201, 153, 58, 0.15);
+  margin: 20px 0;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.85rem;
+}
+.result-row span:first-child { color: var(--cream); opacity: 0.5; }
+.result-row span:last-child  { color: var(--cream); text-align: right; font-weight: 500; }
+
+.result-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--cream);
+  opacity: 0.75;
+}
+
+.result-total {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.result-total span:first-child { color: var(--cream); opacity: 0.7; }
+.result-total span:last-child { color: var(--gold); }
+
+/* -----------------------------------------------
+   RESPONSIVE
+----------------------------------------------- */
+@media (max-width: 600px) {
+  .track-form-card, .track-result-card { padding: 22px; }
+  .timeline-step span { max-width: 60px; font-size: 0.62rem; }
+}
